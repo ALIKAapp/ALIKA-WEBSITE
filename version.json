@@ -1,12 +1,12 @@
 {
-  "latestVersionCode": 22,
-  "latestVersionName": "2.5.7",
-  "apkUrl": "https://github.com/ALIKAapp/ALIKA-WEBSITE/releases/download/v2.5.7/Alika-v2.5.7-release.apk",
-  "sha256": "7368d68cd4c6c3143640fa725d998da9386abbf1a5b4cb7fb3512e901b9a960c",
+  "latestVersionCode": 23,
+  "latestVersionName": "2.5.8",
+  "apkUrl": "https://github.com/ALIKAapp/ALIKA-WEBSITE/releases/download/v2.5.8/Alika-v2.5.8-release.apk",
+  "sha256": "c261d8a7b8e69355991497a90e986aa212fff7748d4fe8638454fd1e1eb0ef6c",
   "releaseNotes": {
-    "sw": "Michango mpya: pakia orodha ya ahadi kutoka Excel, tuma vikumbusho kwa SMS na WhatsApp, kadi ya Michango yenye jina na ahadi ya kila mtu, na kiolezo cha salamu za Kiislamu.",
-    "en": "New Michango: import pledges from Excel, send SMS and WhatsApp reminders, a Michango card with each person's name and pledge, and an Islamic greeting template."
+    "sw": "Violezo vyote 7 vya WhatsApp vya Michango vilivyoidhinishwa, na sasa unaona mialiko ya WhatsApp iliyoshindwa ili uitume tena.",
+    "en": "All 7 approved Michango WhatsApp templates, and failed WhatsApp invitations are now shown so you can send them again."
   },
   "minSupportedVersionCode": 1,
-  "releasedAt": "2026-11-26T12:07:45Z"
+  "releasedAt": "2026-12-01T17:09:54Z"
 }
