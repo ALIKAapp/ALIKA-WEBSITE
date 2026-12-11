@@ -1,12 +1,12 @@
 {
-  "latestVersionCode": 23,
-  "latestVersionName": "2.5.8",
-  "apkUrl": "https://github.com/ALIKAapp/ALIKA-WEBSITE/releases/download/v2.5.8/Alika-v2.5.8-release.apk",
-  "sha256": "c261d8a7b8e69355991497a90e986aa212fff7748d4fe8638454fd1e1eb0ef6c",
+  "latestVersionCode": 24,
+  "latestVersionName": "2.5.9",
+  "apkUrl": "https://github.com/ALIKAapp/ALIKA-WEBSITE/releases/download/v2.5.9/Alika-v2.5.9-release.apk",
+  "sha256": "2f0adab0fa777b0a6811b5720abd7479677e33b45bd264e6e03886759d701590",
   "releaseNotes": {
-    "sw": "Violezo vyote 7 vya WhatsApp vya Michango vilivyoidhinishwa, na sasa unaona mialiko ya WhatsApp iliyoshindwa ili uitume tena.",
-    "en": "All 7 approved Michango WhatsApp templates, and failed WhatsApp invitations are now shown so you can send them again."
+    "sw": "Sasa unaweza kuweka 'Hana uhakika' kwa wageni, na kubadilisha uthibitisho wa wageni wengi kwa pamoja. Masasisho ya moja kwa moja sasa yanafika kwa uhakika zaidi.",
+    "en": "Mark guests as 'Not sure', and update the RSVP of many guests at once. Live updates now arrive more reliably."
   },
   "minSupportedVersionCode": 1,
-  "releasedAt": "2026-12-01T17:09:54Z"
+  "releasedAt": "2026-12-11T10:49:33Z"
 }
