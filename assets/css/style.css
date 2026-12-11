@@ -273,6 +273,7 @@ section { padding: 72px 0; }
 .badge { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
 .badge-accepted { background: var(--green-tint); color: var(--green); }
 .badge-declined { background: var(--red-tint); color: var(--red); }
+.badge-maybe { background: #FFF6DC; color: #8A6B00; }
 .badge-pending { background: #F0F0F2; color: var(--text-secondary); }
 
 /* ---------- utility ---------- */

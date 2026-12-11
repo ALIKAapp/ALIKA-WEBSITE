@@ -79,6 +79,7 @@
         <div class="stat-card" data-reveal="up"><div class="stat-value" id="statGuests">0</div><div class="stat-label">Guests invited</div></div>
         <div class="stat-card" data-reveal="up"><div class="stat-value" id="statAccepted" style="color:var(--green);">0</div><div class="stat-label">Accepted</div></div>
         <div class="stat-card" data-reveal="up"><div class="stat-value" id="statDeclined" style="color:var(--red);">0</div><div class="stat-label">Declined</div></div>
+        <div class="stat-card" data-reveal="up"><div class="stat-value" id="statMaybe" style="color:#B8860B;">0</div><div class="stat-label">Not sure</div></div>
         <div class="stat-card" data-reveal="up"><div class="stat-value" id="statPending" style="color:var(--text-secondary);">0</div><div class="stat-label">Pending</div></div>
       </div>
 
@@ -123,10 +124,13 @@
   }
 
   function resetStats() {
-    ['statEvents', 'statGuests', 'statAccepted', 'statDeclined', 'statPending'].forEach((id) => {
+    ['statEvents', 'statGuests', 'statAccepted', 'statDeclined', 'statMaybe', 'statPending'].forEach((id) => {
       document.getElementById(id).textContent = '0';
     });
   }
+
+  // "maybe" is stored in the database; hosts see it as "Not sure".
+  const RSVP_LABELS = { accepted: 'accepted', declined: 'declined', maybe: 'not sure', pending: 'pending' };
 
   function countFor(guests, status) {
     return guests.filter((g) => g.rsvp_status === status).length;
@@ -140,12 +144,14 @@
     document.getElementById('statGuests').textContent = allGuests.length;
     document.getElementById('statAccepted').textContent = countFor(allGuests, 'accepted');
     document.getElementById('statDeclined').textContent = countFor(allGuests, 'declined');
+    document.getElementById('statMaybe').textContent = countFor(allGuests, 'maybe');
     document.getElementById('statPending').textContent = countFor(allGuests, 'pending');
 
     events.forEach((event) => {
       const guests = allGuests.filter((g) => g.event_id === event.id);
       const accepted = countFor(guests, 'accepted');
       const declined = countFor(guests, 'declined');
+      const maybe = countFor(guests, 'maybe');
       const pending = countFor(guests, 'pending');
 
       const block = document.createElement('div');
@@ -162,6 +168,7 @@
           <div class="flex gap-12" style="align-items:center;">
             <div class="mini-stats">
               <span class="badge badge-accepted">${accepted} accepted</span>
+              <span class="badge badge-maybe">${maybe} not sure</span>
               <span class="badge badge-declined">${declined} declined</span>
               <span class="badge badge-pending">${pending} pending</span>
             </div>
@@ -183,7 +190,7 @@
                   <tr data-name="${escapeHtml((g.name || '').toLowerCase())}">
                     <td>${escapeHtml(g.name)}</td>
                     <td>${escapeHtml(g.invitation_type)}</td>
-                    <td><span class="badge badge-${g.rsvp_status}">${escapeHtml(g.rsvp_status)}</span></td>
+                    <td><span class="badge badge-${escapeHtml(g.rsvp_status)}">${escapeHtml(RSVP_LABELS[g.rsvp_status] || g.rsvp_status)}</span></td>
                     <td>${g.checked_in_count} / ${g.invitation_type === 'double' ? 2 : 1}</td>
                   </tr>
                 `).join('')}
